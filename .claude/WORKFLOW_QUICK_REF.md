@@ -52,11 +52,11 @@ Repeat
 
 <!-- Replace with YOUR project's locked-in preferences -->
 
-- [YOUR PATH CONVENTION] (e.g., `here::here()` for R, relative paths for LaTeX)
-- [YOUR SEED CONVENTION] (e.g., `set.seed()` once at top for stochastic code)
-- [YOUR FIGURE STANDARDS] (e.g., white bg, 300 DPI, custom theme)
-- [YOUR COLOR PALETTE] (e.g., institutional colors)
-- [YOUR TOLERANCE THRESHOLDS] (e.g., 1e-6 for point estimates)
+- Relative paths from `.qmd` file location (e.g., `../Figures/`, `../Bibliography_base.bib`)
+- N/A for slides (no stochastic code in presentation)
+- 300 DPI, accessible colors, white backgrounds for figures
+- Emory blue (#012169) + gold (#B9975B) + highlight yellow (#F2A900)
+- N/A for slides
 
 ---
 
@@ -64,10 +64,10 @@ Repeat
 
 <!-- Fill in as you discover your working style -->
 
-**Visual:** [How you want figures/plots handled]
-**Reporting:** [Concise bullets? Detailed prose? Details on request?]
+**Visual:** Modern academic style, Chinese content, Quarto RevealJS
+**Reporting:** Concise bullets with action items
 **Session logs:** Always (post-plan, incremental, end-of-session)
-**Replication:** [How strict? Flag near-misses?]
+**Replication:** N/A for slides
 
 ---
 

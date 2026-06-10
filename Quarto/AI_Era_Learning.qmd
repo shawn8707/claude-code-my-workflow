@@ -1,0 +1,366 @@
+---
+title: "AI 时代的学习与研究方式重构"
+subtitle: "从论文工厂到可复现研究，从工具使用到判断力训练"
+author: ""
+institute: "[YOUR INSTITUTION]"
+date: today
+format:
+  revealjs:
+    theme: [default, theme-template.scss]
+    slide-number: true
+    incremental: false
+    width: 1600
+    height: 900
+    margin: 0.06
+    embed-resources: true
+bibliography: ../Bibliography_base.bib
+---
+
+# 开场：直面冲击与焦虑
+
+## AI 开始闯入人类最自豪的能力区
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 1; VERIFY: specific AI benchmarks and case numbers before final -->
+<!-- KEY TALKING POINT: Cross-domain shock — math, coding, white-collar, research -->
+<!-- TIME: 3 min -->
+
+- 数学：AI 参与复杂数学证明、竞赛级推理、猜想搜索
+- 编程：代码生成、调试、测试被快速自动化，软件工程岗位承压
+- 白领工作：客服、翻译、文案、数据分析、法律初稿、咨询报告都被压缩
+- 科研：AI 可以读论文、写代码、跑实验、生成图表、起草论文
+- 如果读、写、算、查、改、解释都能被 AI 即时调用，**我们还剩下什么能力是稀缺的？**
+
+<!-- VISUAL: AI capability radar chart or timeline of breakthroughs -->
+
+## 经济学也有了"论文工厂"
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 2; APEP / Yanagizawa-Drott; VERIFY: 230+ papers count from original source -->
+<!-- KEY TALKING POINT: From macro shock to economics-specific shock -->
+<!-- TIME: 3 min -->
+
+- JPE 副主编 David Yanagizawa-Drott 的 APEP 项目
+- AI agent 从政策选题、找数据、选择识别策略、跑回归到写论文
+- 一个月生成 230 多篇实证工作论文
+- 这不是"帮你润色摘要"，而是把实证研究流程**工程化**
+- 当"看起来像论文"的论文可以批量生成，**经济学研究者的比较优势在哪里？**
+
+## AI 时代，还要学习什么？
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 3 -->
+<!-- KEY TALKING POINT: Turning anxiety into the lecture's central question -->
+<!-- TIME: 2 min -->
+
+- 当然要学，而且更要学
+- 但学习目标变了：不是记住更多答案，而是形成**判断框架**
+- 学理论 → 判断什么问题重要
+- 学计量 → 判断识别是否可信
+- 学编程 → 判断 AI 生成的代码能不能信
+- 学写作 → 把证据变成论证
+
+::: {.keybox}
+AI 让学习变得更容易、更快、更有反馈；但它也要求我们更会提问、更会验证、更会判断。
+:::
+
+## 今天不教工具，讲学习和工作方式
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 4 -->
+<!-- KEY TALKING POINT: Setting boundaries -->
+<!-- TIME: 1 min -->
+
+- 今天不是工具安装课
+- 今天不是提示词大全
+- 今天不是 AI 取代人类的预测
+- 今天讨论：AI 时代如何**学习**、如何**工作**、如何做**经济学研究**
+- 工具会变，但思维方式会留下
+
+# 学习方式：从啃手册到即时反馈
+
+## 从古法学习，到即时反馈
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 5 -->
+<!-- KEY TALKING POINT: From anxiety to positive framing -->
+<!-- TIME: 2.5 min -->
+
+- 2022 年以前：查文档、翻论坛、复制报错、等同学回复、被环境配置劝退
+- 古法学习很锻炼意志，但反馈太慢：错在哪里，经常要半天后才知道
+- 现在学习变成高频循环：提问 → 运行 → 报错 → 解释 → 修复 → 再试
+- 即时反馈让学习更像探索游戏，而不是硬啃手册
+- 难点从"找答案"转向"提出好问题并验证答案"
+
+<!-- VISUAL: Before/after comparison — old workflow vs AI-assisted workflow -->
+
+## 知识没有消失，而是变成判断力的原料
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 6 -->
+<!-- KEY TALKING POINT: Avoiding "basics don't matter" misinterpretation -->
+<!-- TIME: 2 min -->
+
+- 记忆型知识贬值
+- 理论、数学、计量、编程**仍然重要**
+- 它们的作用从"我能手工做"转向"我能**判断 AI 做得对不对**"
+- 判断力来自理论直觉与现实感知的结合
+
+## LLM 降低了调动知识的成本，不降低验证的责任
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 7 -->
+<!-- KEY TALKING POINT: Why AI works well and why you must verify -->
+<!-- TIME: 2.5 min -->
+
+- LLM 在海量文本、代码、论文和网页中学习语言模式、概念关联、写作结构和常见推理路径
+- 所以它能快速生成解释、代码、摘要、论证框架和候选答案
+- 但它**不是数据库，也不是事实裁判**
+- 它生成的是"看起来合理的下一步"，不保证引用、数字、因果解释和代码结果正确
+- 正确用法不是问它"答案是什么"，而是让它帮你生成**可检查的路径**
+
+::: {.keybox}
+LLM 降低了调动知识的成本，但没有降低验证知识的必要性。
+:::
+
+## 别把关键记忆留在聊天框里
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 8; Paul Goldsmith-Pinkham -->
+<!-- KEY TALKING POINT: O-ring introduction, practical advice -->
+<!-- TIME: 2 min -->
+
+- AI 工具缩短"研究想法到初步结果"的距离
+- 即使不用 AI，也要理解 AI 能做什么、不能做什么
+- 长会话和复杂上下文会让模型丢失重点
+- 把计划、进度、数据说明**写入文件**，避免只存在聊天记录里
+- O-ring 视角：AI 加速了很多环节，但研究质量仍由**最薄弱环节**决定
+
+# 工作方式：从聊天到研究现场
+
+## 从 ChatGPT 到 Agent，变化在"能执行"
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 9 -->
+<!-- KEY TALKING POINT: The leap from chat to agent -->
+<!-- TIME: 2.5 min -->
+
+- 浏览器聊天：你问一句，它答一句，结果需要复制粘贴
+- IDE 或终端 agent：能读文件、改文件、运行代码、看报错、继续修复
+- 接入外部工具后：能连接 Zotero、Stata、数据库、网页、PDF
+- 同一个模型，加上工具、文件和反馈循环，就变成研究工作流的一部分
+
+<!-- VISUAL: Chat interface vs Agent interface comparison diagram -->
+
+## 研究者从"亲手操作"转向"设计与验收"
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 10 -->
+<!-- KEY TALKING POINT: Role transformation -->
+<!-- TIME: 2 min -->
+
+- AI 不只是回答问题
+- 它能读文件、写脚本、运行代码、看报错、修复、生成图表
+- 工作方式从"问答"变成"**协作执行**"
+- 研究者从"操作软件的人"转向"**设计任务、验证结果的人**"
+
+## 好的 AI 工作流不是更快，而是可审计
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 11; Pedro Sant'Anna workflow -->
+<!-- KEY TALKING POINT: Design principles of AI-assisted research -->
+<!-- TIME: 2.5 min -->
+
+- 计划优先：先规划，再执行
+- 单一真相源：表格、图、正文来自同一套代码输出
+- 质量门控：执行后还要审查、修复、复现
+- 对抗式审查：critic 与 fixer 分工
+- 启发：好的 AI 使用不是快，而是**可控、可审计、可复现**
+
+<!-- VISUAL: Orchestrator loop diagram (plan → execute → verify → review → fix → re-verify → score) -->
+
+# 工具箱：研究流程接口
+
+## 工具箱要按研究流程组织
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 12 -->
+<!-- KEY TALKING POINT: Tools organized by research stage, not by software -->
+<!-- TIME: 2 min -->
+
+- 文献与知识管理
+- 数据获取与清洗
+- 计量分析与代码执行
+- 写作、排版与展示
+- 复现、审计与同行评议
+
+## 工具真正有用，是因为形成闭环
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 13; awesome-ai-for-economists -->
+<!-- KEY TALKING POINT: Closed loop, not tool list -->
+<!-- TIME: 2 min -->
+
+- 数据接口：FRED、World Bank、IMF、OpenEcon 等
+- 编程与执行：Claude Code、OpenCode、Codex、Stata MCP
+- 因果推断与计量：DoubleML、pyfixest、DoWhy 等
+- 文献工具：Zotero、Elicit、OpenAlex、Connected Papers
+- 写作与 LaTeX：经济学写作 skill、Overleaf 同步、审稿工具
+- 底层逻辑：不是装更多工具，而是形成"**输入、执行、反馈、验证、记录**"的闭环
+
+# 应用一：文献综述
+
+## 文献综述不再只是"多读几篇"
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 14 -->
+<!-- KEY TALKING POINT: Upgrade from reading to mapping -->
+<!-- TIME: 2 min -->
+
+- 从搜几篇文章读摘要，转向构建**文献地图**
+- 生成主题矩阵、方法矩阵、数据矩阵、争议矩阵
+- AI 可以帮你读得更快，但**不能替你判断哪篇文献真正重要**
+
+<!-- VISUAL: Literature map / network diagram example -->
+
+## 让文献进入可查询的研究工作区
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 15 -->
+<!-- KEY TALKING POINT: OpenCode + Zotero + CNKI workflow -->
+<!-- TIME: 2 min -->
+
+- 检索文献
+- 导入 Zotero
+- 读取摘要、笔记、PDF
+- 生成结构化综述
+- 回到原文核验引用和结论
+
+## 综述的产物不是漂亮文字，而是问题矩阵
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 16 -->
+<!-- KEY TALKING POINT: Output is a matrix, not prose -->
+<!-- TIME: 2 min -->
+
+- 不是一段漂亮文字
+- 而是回答：
+  - 这个领域在问什么问题？
+  - 用了什么数据？
+  - 识别策略是什么？
+  - 争议在哪里？
+  - **我的切入点在哪里？**
+- 输出应包含可追溯的原文引用和核验记录
+
+# 应用二：实证分析
+
+## 从一个模糊问题，到一张可复现图表
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 17; Paul's empirical learning case -->
+<!-- KEY TALKING POINT: Full pipeline from question to figure -->
+<!-- TIME: 2.5 min -->
+
+- 从一个模糊描述性问题开始
+- agent 找数据、写脚本、清洗、画图
+- 关键不是 AI 画图，而是所有过程都**留下脚本**
+- 判断仍然属于人：比较什么、强调什么、图讲什么故事
+
+## 数据工程的固定成本正在坍塌
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 18; HMDA/DuckDB case -->
+<!-- KEY TALKING POINT: AI lowers data engineering fixed cost -->
+<!-- TIME: 2 min -->
+
+- HMDA 案例：大规模 CSV 不适合直接用 Stata 或 pandas 硬扛
+- AI 可以帮助建立 parquet、DuckDB、元数据表和查询管道
+- 数据工程的固定成本下降，研究生可以更快进入高质量数据流程
+- 仍需人决定**变量定义、样本限制和研究问题**
+
+<!-- VISUAL: Data pipeline architecture diagram -->
+
+## Stata MCP 让 AI 看得见回归结果
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 19 -->
+<!-- KEY TALKING POINT: Stata MCP closes the execution loop -->
+<!-- TIME: 2.5 min -->
+
+- Stata MCP 解决"AI 写代码但看不到运行结果"的断裂
+- 闭环：写 do-file → 运行 Stata → 读取日志 → 解释回归 → 修复错误
+- 完整流程：`找数据 → 清洗 → 描述统计 → 回归 → 稳健性 → 图表/LaTeX 表格 → 结果解释 → 脚本留痕`
+- 对 Stata 用户尤其重要：不必立刻放弃已有工具
+
+## 实证闭环里，人类负责最关键的判断
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 20 -->
+<!-- KEY TALKING POINT: 5 human checks -->
+<!-- TIME: 2 min -->
+
+- 变量定义是否合理
+- 样本限制是否有偏
+- 识别假设是否可信
+- 标准误和固定效应是否匹配研究设计
+- 图表是否支持论文叙事
+
+# 应用三：论文复现
+
+## 生产越快，验证越成为瓶颈
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 21; O-ring deepens -->
+<!-- KEY TALKING POINT: O-ring applied to verification -->
+<!-- TIME: 2 min -->
+
+- O-ring 生产函数：整体质量由**最薄弱环节**决定
+- 论文生产速度提高后，验证速度成为瓶颈
+- AI 加速了代码、表格、写作和论文生成，但验证、识别判断、制度理解没有同等加速
+- 复现与审计不是附加环节，而是 AI 时代研究质量的**核心环节**
+
+<!-- VISUAL: O-ring production function diagram -->
+
+## 复现从苦差事变成研究训练
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 22; Scaling Reproducibility -->
+<!-- KEY TALKING POINT: AI can also check papers -->
+<!-- TIME: 2 min -->
+
+- AI 辅助大规模复现和再分析
+- 自动获取复现材料、重建环境、运行代码、匹配论文结果
+- 启发：AI 不仅能**生产**论文，也能**检查**论文
+
+## AI 可以审计代码，但不能审计你的判断
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 23 -->
+<!-- KEY TALKING POINT: Replication workflow, human responsibility -->
+<!-- TIME: 2.5 min -->
+
+- 复现工作流：
+  `找到 replication package → 识别主脚本和依赖 → 重建环境 → 跑出表格与图 → 对照论文数字 → 记录不一致 → 生成复现报告`
+- AI 可以帮助检查代码路径、变量定义、表格生成逻辑
+- 但**不能替代**对识别策略、制度背景和机制解释的判断
+
+# 伦理：论文工厂与学术伦理
+
+## 论文工厂暴露的是制度问题
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 24; APEP recycling -->
+<!-- KEY TALKING POINT: System-level problem, not just tool problem -->
+<!-- TIME: 2 min -->
+
+- APEP 和论文工厂不是简单说明 AI 会写论文
+- 它们提出的问题是：当论文生产成本下降，学术共同体如何**筛选质量**？
+- 论文工厂把 O-ring 问题暴露出来：生产端已经自动化，验证端如果不升级，整体学术质量会由验证瓶颈决定
+
+## 伦理不是附录，而是 AI 研究的基础设施
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 25; ZeroPaper + ethics; VERIFY: ZeroPaper numbers from original source -->
+<!-- KEY TALKING POINT: Ethics as infrastructure, not afterthought -->
+<!-- TIME: 2 min -->
+
+- AI 使用披露、数据隐私、敏感数据边界
+- 不把 AI 生成内容伪装成未使用 AI
+- 不用 AI 批量制造低质量论文
+- 人类作者必须对**研究设计、数据、代码和结论**负责
+- ZeroPaper 等自主研究系统的设计思想：多 agent、阶段控制、对抗式检查、机械终止
+
+# 总结：AI 时代如何学习
+
+## 未来最重要的训练，是验证答案
+
+<!-- SOURCE: raw/01-lecture-plan.md Slide 26 -->
+<!-- KEY TALKING POINT: Closing thesis -->
+<!-- TIME: 2 min -->
+
+- 学理论，是为了知道什么问题重要
+- 学计量，是为了知道识别是否可信
+- 学编程，是为了知道 AI 生成的代码能不能信
+- 学写作，是为了把证据变成论证
+- 学工具，是为了设计工作流，而不是成为工具操作员
+
+::: {.keybox}
+AI 让执行变便宜，也让验证成为 O-ring 式瓶颈。
+
+未来最重要的经济学训练，是**提出问题、验证答案、承担责任**。
+:::

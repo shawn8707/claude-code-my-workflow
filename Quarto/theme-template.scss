@@ -22,8 +22,8 @@ $right-arrow: "\2192";
 // Fonts - use system sans-serif for reliability
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
 
-$font-family-sans-serif: "Source Sans Pro", "Helvetica Neue", sans-serif !default;
-$presentation-heading-font: "Source Sans Pro", "Helvetica Neue", sans-serif !default;
+$font-family-sans-serif: "Source Sans Pro", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", sans-serif !default;
+$presentation-heading-font: "Source Sans Pro", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", sans-serif !default;
 
 $presentation-heading-color: $primary-blue !default;
 $presentation-heading-font-weight: 600;

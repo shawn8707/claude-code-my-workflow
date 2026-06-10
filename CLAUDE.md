@@ -1,11 +1,8 @@
 # CLAUDE.MD -- Academic Project Development with Claude Code
 
-<!-- HOW TO USE: Replace [BRACKETED PLACEHOLDERS] with your project info.
-     Customize Beamer environments and CSS classes for your theme.
-     Keep this file under ~150 lines — Claude loads it every session.
-     See the guide at docs/workflow-guide.html for full documentation. -->
+> Legacy reference only. This file belongs to the imported Claude Code template in `my-project/` and is not the active configuration for `AI 时代的学习与研究方式重构`. Use the repository root `AGENTS.md`, `.opencode/`, and `synthesis/00-project-memory.md` for current OpenCode work.
 
-**Project:** [YOUR PROJECT NAME]
+**Project:** AI 时代的学习与研究方式重构
 **Institution:** [YOUR INSTITUTION]
 **Branch:** main
 
@@ -14,8 +11,8 @@
 ## Core Principles
 
 - **Plan first** -- enter plan mode before non-trivial tasks; save plans to `quality_reports/plans/`
-- **Verify after** -- compile/render and confirm output at the end of every task
-- **Single source of truth** -- Beamer `.tex` is authoritative; Quarto `.qmd` derives from it
+- **Verify after** -- render and confirm output at the end of every task
+- **Single source of truth** -- Quarto `.qmd` is authoritative; no Beamer track
 - **Quality gates** -- nothing ships below 80/100
 - **[LEARN] tags** -- when corrected, save `[LEARN:category] wrong → right` to [MEMORY.md](MEMORY.md)
 
@@ -26,14 +23,13 @@ Cross-session context lives in [MEMORY.md](MEMORY.md); past plans, specs, and se
 ## Folder Structure
 
 ```
-[YOUR-PROJECT]/
+my-project/
 ├── CLAUDE.MD                    # This file
 ├── .claude/                     # Rules, skills, agents, hooks
 ├── Bibliography_base.bib        # Centralized bibliography
 ├── Figures/                     # Figures and images
-├── Preambles/header.tex         # LaTeX headers
-├── Slides/                      # Beamer .tex files
 ├── Quarto/                      # RevealJS .qmd files + theme
+├── raw/                         # Source material (lecture plans, clippings, articles)
 ├── docs/                        # GitHub Pages (auto-generated)
 ├── scripts/                     # Utility scripts + R code
 ├── quality_reports/             # Plans, session logs, merge reports, decision records
@@ -47,26 +43,20 @@ Cross-session context lives in [MEMORY.md](MEMORY.md); past plans, specs, and se
 ## Commands
 
 ```bash
-# LaTeX (3-pass, XeLaTeX only)
-cd Slides && TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
-BIBINPUTS=..:$BIBINPUTS bibtex file
-TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
-TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
+# Preview Quarto slides (live reload)
+quarto preview Quarto/AI_Era_Learning.qmd
+
+# Render Quarto slides to HTML
+quarto render Quarto/AI_Era_Learning.qmd --to revealjs
 
 # Deploy Quarto to GitHub Pages
-./scripts/sync_to_docs.sh LectureN
+./scripts/sync_to_docs.sh AI_Era_Learning
 
 # Quality score
-python scripts/quality_score.py Quarto/file.qmd
-
-# Palette sync (LaTeX ↔ SCSS)
-./scripts/check-palette-sync.sh
-
-# Surface-count sync (README ↔ CLAUDE.md ↔ guide ↔ landing page)
-./scripts/check-surface-sync.sh
+python scripts/quality_score.py Quarto/AI_Era_Learning.qmd
 ```
 
-**Palette contract:** color names in `Preambles/header.tex` must match SCSS variables in `Quarto/theme-template.scss`. See [`Preambles/README.md`](Preambles/README.md).
+**Palette contract:** Colors defined in `Quarto/theme-template.scss` as `$primary-blue`, `$primary-gold`, `$highlight-yellow`.
 
 ---
 
@@ -86,20 +76,13 @@ Enforced by `/commit` (halts + asks for override); not enforced by a git pre-com
 
 | Command | What It Does |
 |---------|-------------|
-| `/compile-latex [file]` | 3-pass XeLaTeX + bibtex |
-| `/deploy [LectureN]` | Render Quarto + sync to docs/ |
-| `/extract-tikz [LectureN]` | TikZ → PDF → SVG |
-| `/new-diagram [snippet] [output.tex]` | Scaffold a TikZ diagram from the gallery with prevention + review |
+| `/deploy [file]` | Render Quarto + sync to docs/ |
 | `/proofread [file]` | Grammar/typo/overflow review |
 | `/visual-audit [file]` | Slide layout audit |
 | `/pedagogy-review [file]` | Narrative, notation, pacing review |
-| `/review-r [file]` | R code quality review |
-| `/qa-quarto [LectureN]` | Adversarial Quarto vs Beamer QA |
 | `/slide-excellence [file]` | Combined multi-agent review |
-| `/translate-to-quarto [file]` | Beamer → Quarto translation |
 | `/validate-bib` | Cross-reference citations |
 | `/devils-advocate` | Challenge slide design |
-| `/create-lecture` | Full lecture creation |
 | `/commit [msg]` | Stage, commit, PR, merge |
 | `/lit-review [topic]` | Literature search + synthesis |
 | `/research-ideation [topic]` | Research questions + strategies |
@@ -119,30 +102,33 @@ Enforced by `/commit` (halts + asks for override); not enforced by a git pre-com
 
 ---
 
-<!-- CUSTOMIZE: Replace placeholder rows ([your-env], [.your-class]) with your own.
-     Delete the rows marked "(example — delete)" once you've added yours. -->
-
-## Beamer Custom Environments
-
-| Environment | Effect | Use Case |
-| --- | --- | --- |
-| `[your-env]` | [Description] | [When to use] |
-| `keybox` | Gold background box | Key points *(example — delete)* |
-| `definitionbox[Title]` | Blue-bordered titled box | Formal definitions *(example — delete)* |
-
 ## Quarto CSS Classes
 
 | Class | Effect | Use Case |
 | --- | --- | --- |
-| `[.your-class]` | [Description] | [When to use] |
-| `.smaller` | 85% font | Dense content *(example — delete)* |
-| `.positive` | Green bold | Good annotations *(example — delete)* |
+| `.keybox` | Gold background box with left border | Key points |
+| `.highlightbox` | Yellow highlight box | Emphasis, alerts |
+| `.methodbox` | Blue background box | Methodology descriptions |
+| `.assumptionbox` | Gold border box | Assumptions |
+| `.resultbox` | Gold border + shadow box | Results |
+| `.quotebox` | Gold italic box with quote mark | Quotations |
+| `.eqbox` | Blue-tinted equation box | Equations |
+| `.smaller` | 85% font | Dense content |
+| `.smallest` | 80% font | Very dense content |
+| `.bigger` | 115% font | Emphasis |
+| `.positive` | Green bold | Good/observed/identified |
+| `.negative` | Red bold | Bad/problematic/bias |
+| `.hi` | Blue bold highlight | Primary highlight |
+| `.hi-gold` | Gold bold highlight | Secondary highlight |
+| `.hi-yellow` | Yellow bold highlight | Alert highlight |
+| `.hi-red` | Red bold highlight | Warning |
+| `.footnote` | Small gray, bottom-aligned | Footnotes |
+| `.col-left` / `.col-right` | Two-column layout | Side-by-side content |
 
 ---
 
 ## Current Project State
 
-| Lecture | Beamer | Quarto | Key Content |
-| --- | --- | --- | --- |
-| HelloWorld *(sample — delete when ready)* | `HelloWorld.tex` | `HelloWorld.qmd` | Minimal deck to verify setup |
-| 1: [Topic] | `Lecture01_Topic.tex` | `Lecture1_Topic.qmd` | [Brief description] |
+| Presentation | Quarto | Key Content |
+| --- | --- | --- |
+| AI Era Learning | `Quarto/AI_Era_Learning.qmd` | 27 slides, 60-min talk on AI-era research methods |
