@@ -26,6 +26,11 @@
 \setbeamercolor{subitem}{fg=emorygold}
 \setbeamercolor{section in toc}{fg=emoryblue}
 
+% ---- Packages ----
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
 % ---- Fonts ----
 \setCJKsansfont{Microsoft YaHei}
 \setCJKmonofont{Microsoft YaHei}
@@ -84,7 +89,7 @@
 % SOURCE: raw/01-lecture-plan.md Slide 1
 % TIME: 3 min
   \begin{itemize}
-    \item 数学：AI进入复杂证明、竞赛级推理和 Erdős 单位距离问题等开放猜想研究
+    \item 数学：AI进入竞赛级推理、Erdős 单位距离问题等开放猜想证明
     \item 编程：代码生成、调试、测试被快速自动化，软件工程岗位承压
     \item 白领工作：客服、翻译、文案、法律初稿、咨询报告等任务被全面压缩
     \item 科研：读论文、写代码、跑实验、生成图表、起草论文等流程正在被重组
@@ -136,102 +141,152 @@
 % TIME: 2.5 min
   \begin{columns}[T]
     \begin{column}{0.46\textwidth}
-      \textbf{\textcolor{emorygold}{AI 之前：反馈很慢}}
+      \textbf{\textcolor{emorygold}{过去}}
       \begin{itemize}
-        \item 资料分散，路径不清
-        \item 错误难定位，容易卡住
-        \item 学习常常靠耐心硬扛
+        \item 知识分散在教材、网络和课堂
+        \item 反馈慢，卡住了就停下来
+        \item 教师垄断专业知识
+        \item 学习靠耐心和毅力
       \end{itemize}
     \end{column}
 
     \begin{column}{0.46\textwidth}
-      \textbf{\textcolor{emoryblue}{AI 之后：反馈变短}}
+      \textbf{\textcolor{emoryblue}{现在}}
       \begin{itemize}
-        \item 随时解释概念和报错
-        \item 快速生成例子和练习
-        \item 反复追问、修正、再尝试
+        \item LLM 把知识压缩进模型，随时调用
+        \item 即时反馈，几分钟就有线索
+        \item 专业知识不再被垄断
+        \item 学习可以对话式探索，更轻松有趣
       \end{itemize}
     \end{column}
   \end{columns}
 
   \vspace{0.8em}
-  \textcolor{emoryblue}{学习的关键变化：从一次性听懂，转向高频试错和即时反馈。}
+  \textcolor{emoryblue}{知识获取的门槛降低了，但学到什么程度，取决于你怎么和 AI 互动。}
 \end{frame}
 
-\begin{frame}{知识没有消失，而是变成判断力的原料}
-% SOURCE: raw/01-lecture-plan.md Slide 6
-% TIME: 2 min
-  \begin{itemize}
-    \item 记忆型知识贬值
-    \item 理论、数学、计量、编程\hi{仍然重要}
-    \item 它们的作用从“我能手工做”转向“我能\hi{判断 AI 做得对不对}”
-    \item 判断力来自理论直觉与现实感知的结合
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{LLM 降低了调动知识的成本，不降低验证的责任}
-% SOURCE: raw/01-lecture-plan.md Slide 7
+\begin{frame}{困惑：用得越多，越感觉停留在表面}
+% SOURCE: restructured Slide 6
 % TIME: 2.5 min
   \begin{itemize}
-    \item LLM 在海量文本、代码、论文和网页中学习语言模式、概念关联、写作结构和常见推理路径
-    \item 所以它能快速生成解释、代码、摘要、论证框架和候选答案
-    \item 但它\hi{不是数据库，也不是事实裁判}
-    \item 它生成的是“看起来合理的下一步”，不保证引用、数字、因果解释和代码结果正确
-    \item 正确用法不是问它“答案是什么”，而是让它帮你生成\hi{可检查的路径}
+    \item AI 回答得又快又流畅，看完感觉自己"懂了"
+    \item 但离开 AI 之后，发现说不清楚、换了个情境就不会用
+    \item 原因：AI 替你跳过了\hi{卡住、挣扎、犯错}的过程
+    \item 而这些不舒服的过程，恰恰是深入理解的必经之路
+    \item 陷入\hi{思维懒惰}：不再追问、不再怀疑、不再自己推演，能力逐渐退化
   \end{itemize}
+
   \vspace{0.5em}
-  \keybox{LLM 降低了调动知识的成本，但没有降低验证知识的必要性。}
+  \textcolor{emoryblue}{就像用 GPS 导航到了目的地，却不认识路——AI 让你跳过了弯路，\\但没有走过弯路，你就永远不认识路。}
 \end{frame}
 
-\begin{frame}{别把关键记忆留在聊天框里}
-% SOURCE: raw/01-lecture-plan.md Slide 8; Paul Goldsmith-Pinkham
-% TIME: 2 min
+\begin{frame}{执行可以外包，什么不能外包？}
+% SOURCE: restructured Slide 7
+% TIME: 2.5 min
   \begin{itemize}
-    \item AI 工具缩短“研究想法到初步结果”的距离
-    \item 即使不用 AI，也要理解 AI 能做什么、不能做什么
-    \item 长会话和复杂上下文会让模型丢失重点
-    \item 把计划、进度、数据说明\hi{写入文件}，避免只存在聊天记录里
-    \item O-ring 视角：AI 加速了很多环节，但研究质量仍由\hi{最薄弱环节}决定
+    \item 记忆和执行可以外包给 AI，但以下能力不能外包：
+    \begin{itemize}
+      \item \hi{判断力}：能分辨对不对——代码是否正确、识别策略是否可信、论证是否成立
+      \item \hi{品味}：能分辨好不好——什么问题值得研究、什么结果有意思、什么是好的分析
+      \item \hi{思考力}：能自己推演和提问——规划路径、设计方案、提出问题，而不是等 AI 替你想
+    \end{itemize}
+    \item 这些能力只能来自扎实的基础训练和持续的深度实践
   \end{itemize}
+
+  \vspace{0.5em}
+  \textcolor{emoryblue}{AI 让回答变便宜，让提问变贵；让执行变快，让判断力、品味和思考规划能力变得稀缺。}
+\end{frame}
+
+\begin{frame}{怎么学才能真正深入？}
+% SOURCE: restructured Slide 8
+% TIME: 2.5 min
+  核心原则：\hi{不要让 AI 替你跳过挣扎的过程，而是让它帮你更好地挣扎。}
+
+  \vspace{0.6em}
+  \begin{itemize}
+    \item \hi{筑牢基础}：让 AI 当你的私教，反复追问直到真正理解
+    \item \hi{突破难点}：遇到卡壳的地方，用 AI 帮你打开缺口，但突破后必须回头审视
+    \item \hi{更高要求}：执行外包了，省下的精力必须投入到判断、品味和思考
+    \item \hi{自己走一遍}：AI 找到了答案，但你不重走一遍，它永远不会变成你的能力
+  \end{itemize}
+
+  \vspace{0.5em}
+  \textcolor{emoryblue}{AI 是学习的加速器，不是挣扎的消除器。AI 帮你走得更快，但每一步都要自己走过。}
 \end{frame}
 
 % =====================================================================
 % 三、工作方式：从聊天到研究现场
 % =====================================================================
+%前面讨论了怎么和 AI 学习——自己挣扎、自己走一遍。
+%现在来看研究工作：学完之后，怎么让 AI 帮你干活？
+
 \section{工作方式：从聊天到研究现场}
 
-\begin{frame}{从 ChatGPT 到 Agent，变化在“能执行”}
-% SOURCE: raw/01-lecture-plan.md Slide 9
+\begin{frame}{AI 让模糊的想法变成可执行的方案}
+% SOURCE: restructured; 过渡 slide：从学习场景切换到工作场景
 % TIME: 2.5 min
+  
+  \vspace{0.6em}
   \begin{itemize}
-    \item 浏览器聊天：你问一句，它答一句，结果需要复制粘贴
-    \item IDE 或终端 agent：能读文件、改文件、运行代码、看报错、继续修复
-    \item 接入外部工具后：能连接 Zotero、Stata、数据库、网页、PDF
-    \item 同一个模型，加上工具、文件和反馈循环，就变成研究工作流的一部分
+    \item 研究工作中大量时间花在"从模糊到清晰"：一个粗略的想法，不知道怎么下手
+    \item AI 能把这个过程压缩：从一句话描述到可运行代码、从模糊问题到初步分析
+    \item 突破能力边界：不懂代码也能跑模型、不会 \LaTeX{} 也能排版、不懂数据工程也能建管道
+    \item 但前提是你得\hi{知道 AI 能做什么、不能做什么}——否则连结果对不对都无法判断
   \end{itemize}
+
+  \vspace{0.5em}
+  \textcolor{emoryblue}{AI 降低了从"想法"到"执行"的门槛，但没有降低从"执行"到"正确"的门槛。}
 \end{frame}
 
-\begin{frame}{研究者从“亲手操作”转向“设计与验收”}
-% SOURCE: raw/01-lecture-plan.md Slide 10
+\begin{frame}{从Chatbot 到 Agent——不要再停留在对话窗口}
+% SOURCE: raw/01-lecture-plan.md Slide 9; 强调 chatbox 与 agent 的本质区别
+% TIME: 2.5 min
+  \centering
+  \small
+  \begin{tabular}{l p{4.2cm} p{4.8cm}}
+    \toprule
+    \textbf{维度} & \textbf{\textcolor{emorygold}{聊天框}} & \textbf{\textcolor{emoryblue}{Agent}} \\
+    \midrule
+    交互方式 & 你问一句，它答一句 & 连续执行多步任务 \\[3pt]
+    行动     & 只提供建议，需要自己操作 & 调用工具，直接读、写、运行 \\[3pt]
+    上下文   & 反复介绍背景，写提示词 & 直接访问你的项目和数据 \\[3pt]
+    修复     & 出错了，你手动反馈 & 看报错、自动修复、继续跑 \\[3pt]
+    角色     & 你是操作员 & 你是任务设计者 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \textcolor{emoryblue}{同一个底层模型，加上工具、文件和反馈循环，就从"聊天"变成"干活"。\\不要把 AI 当聊天机器人——它已经能走进你的研究项目里。}
+\end{frame}
+
+\begin{frame}{人与 AI 的协作——你设计，它执行，你验收}
+% SOURCE: raw/01-lecture-plan.md Slide 10; 协作的动态工作方式
 % TIME: 2 min
   \begin{itemize}
-    \item AI 不只是回答问题
-    \item 它能读文件、写脚本、运行代码、看报错、修复、生成图表
-    \item 工作方式从“问答”变成“\hi{协作执行}”
-    \item 研究者从“操作软件的人”转向“\hi{设计任务、验证结果的人}”
+    \item 你提出想法、拆解任务
+    \item AI 执行：检索资料、写代码、找数据、生成图表、调试修复
+    \item 你验收：\hi{设计任务、判断对错、设定标准、决定方向}
   \end{itemize}
+
+  \vspace{0.8em}
+  \textcolor{emoryblue}{学习时你和 AI 是师徒——它教你，路要自己走。\\工作时你和 AI 是搭档——你设计，它执行，你验收。}
 \end{frame}
 
-\begin{frame}{好的 AI 工作流不是更快，而是可审计}
+\begin{frame}{设计你的 AI 工作流——不是更快，而是可审计}
 % SOURCE: raw/01-lecture-plan.md Slide 11; Pedro Sant'Anna workflow
 % TIME: 2.5 min
-  \begin{itemize}
-    \item 计划优先：先规划，再执行
-    \item 单一真相源：表格、图、正文来自同一套代码输出
-    \item 质量门控：执行后还要审查、修复、复现
-    \item 对抗式审查：critic 与 fixer 分工
-    \item 启发：好的 AI 使用不是快，而是\hi{可控、可审计、可复现}
-  \end{itemize}
+  好的工作流不是追求速度，而是\hi{可控、可审计、可复现}。
+
+  \vspace{0.4em}
+  \begin{enumerate}
+    \item \hi{计划优先}：先写清楚要做什么，再让 AI 执行
+    \item \hi{单一真相源}：表格、图、正文来自同一套代码输出，不要手动粘贴
+    \item \hi{质量门控}：AI 执行后必须审查
+    \item \hi{对抗式审查}：一个AI挑错，一个AI修复，人做最终判断
+  \end{enumerate}
+
+  \vspace{0.6em}
+  把工作经验和专业判断写成\hi{规则}（skills），让 agent 每次都按你的标准执行，而不是每次从零猜你要什么。
 \end{frame}
 
 % =====================================================================
@@ -239,29 +294,44 @@
 % =====================================================================
 \section{工具箱：研究流程接口}
 
-\begin{frame}{工具箱要按研究流程组织}
+\begin{frame}{模型是大脑，工具是双手}
 % SOURCE: raw/01-lecture-plan.md Slide 12
 % TIME: 2 min
-  \begin{enumerate}
-    \item 文献与知识管理
-    \item 数据获取与清洗
-    \item 计量分析与代码执行
-    \item 写作、排版与展示
-    \item 复现、审计与同行评议
-  \end{enumerate}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \centering\textbf{\hi{大脑：大模型}}\\[0.5em]
+      \begin{itemize}
+        \item 理解、推理、生成、规划
+        \item \higold{国产模型}（GLM-5.1、DeepSeek V4）已能胜任学术研究，价格远低于海外模型（Opus 4.8、GPT-5.5）
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering\textbf{\hi{双手：Agent + 工具}}\\[0.5em]
+      \begin{itemize}
+        \item Agent（OpenCode、Claude Code、Codex）+ VS Code 工作台
+        \item 从"聊天"变成"干活"
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{1em}
+  \begin{center}
+    有了大模型和智能体，\higold{一切用自然语言描述}，不必害怕各种编程语言和工具，说人话就能用
+  \end{center}
 \end{frame}
 
-\begin{frame}{工具真正有用，是因为形成闭环}
+\begin{frame}{从聊天到干活：武器库里的工具}
 % SOURCE: raw/01-lecture-plan.md Slide 13; awesome-ai-for-economists
 % TIME: 2 min
   \begin{itemize}
-    \item 数据接口：FRED、World Bank、IMF、OpenEcon 等
-    \item 编程与执行：Claude Code、OpenCode、Codex、Stata MCP
-    \item 因果推断与计量：DoubleML、pyfixest、DoWhy 等
-    \item 文献工具：Zotero、Elicit、OpenAlex、Connected Papers
-    \item 写作与 \LaTeX{}：经济学写作 skill、Overleaf 同步、审稿工具
-    \item 底层逻辑：不是装更多工具，而是形成“\hi{输入、执行、反馈、验证、记录}”的闭环
+    \item 文献与知识管理：Zotero、CNKI、OpenAlex、Obsidian（LLM Wiki）
+    \item 数据获取与管理：公开接口（e.g., OpenEcon）+ 本地数据库（e.g., DuckDB）
+    \item 统计与计量：Stata MCP、Python、R
+    \item 写作与呈现：Markdown、\LaTeX{}、Overleaf、Prism、HTML
+    \item 版本管理与复现：Git 每一步可追溯
   \end{itemize}
+  \begin{center}
+    以上工具均可由大模型通过 Agent、CLI 或 MCP 直接调用，\higold{不需要精通，会说人话就行}
+  \end{center}
 \end{frame}
 
 % =====================================================================
@@ -269,43 +339,76 @@
 % =====================================================================
 \section{应用一：文献综述}
 
-\begin{frame}{文献综述不再只是“多读几篇”}
-% SOURCE: raw/01-lecture-plan.md Slide 14
-% TIME: 2 min
-  \begin{itemize}
-    \item 从搜几篇文章读摘要，转向构建\hi{文献地图}
-    \item 生成主题矩阵、方法矩阵、数据矩阵、争议矩阵
-    \item AI 可以帮你读得更快，但\hi{不能替你判断哪篇文献真正重要}
-  \end{itemize}
+\begin{frame}{文献综述：从想法到研究缺口}
+% SOURCE: raw/01-lecture-plan.md Slide 14--15; revised
+% TIME: 3 min
+  \centering 文献综述的目的不是展示阅读量，而是找到 \hi{Research Gap}，判断你的想法是否真正新颖。
+
+  \vspace{0.3em}
+  \begin{center}
+  \begin{tikzpicture}[
+    font=\scriptsize,
+    x=1cm, y=1cm,
+    box/.style={draw=emoryblue, rounded corners=3pt, very thick, align=center,
+      fill=emoryblue!6, minimum height=0.78cm, text width=2.05cm},
+    source/.style={draw=emorygold, rounded corners=3pt, very thick, align=center,
+      fill=emorygold!10, minimum height=0.78cm, text width=2.20cm},
+    judge/.style={diamond, draw=highlightyellow!85!black, very thick, align=center,
+      fill=highlightyellow!14, aspect=2.0, inner sep=1pt, text width=1.7cm},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=emoryblue},
+    back/.style={-{Stealth[length=2.0mm]}, thick, dashed, draw=emorygold}
+  ]
+    \node[box] (idea) at (-4.8, 1.25) {研究想法\\或主题};
+    \node[source] (search) at (-1.6, 1.25) {检索文献\\CNKI / OpenAlex};
+    \node[box] (pool) at (1.6, 1.25) {形成文献池\\Zotero、题名、摘要、PDF};
+    \node[box] (read) at (4.8, 1.25) {阅读与分析\\主题/方法/数据};
+    \node[judge] (novel) at (1.6, -0.55) {是否\\新颖?};
+    \node[box] (write) at (-1.6, -0.55) {撰写综述\\问题矩阵};
+    \node[source] (verify) at (-4.8, -0.55) {原文核验\\引用、结论、页码};
+
+    \draw[arrow] (idea) -- (search);
+    \draw[arrow] (search) -- (pool);
+    \draw[arrow] (pool) -- (read);
+    \draw[arrow] (read.south) |- (novel.east);
+    \draw[arrow] (novel) -- node[above]{是} (write);
+    \draw[arrow] (write) -- (verify);
+    \draw[back] (novel.south) -- ++(0,-0.75) -| node[pos=0.28, below]{否：重新定位问题} (search.south);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.4em}
+  把检索结果组织成可判断\hi{新颖性}的\hi{文献地图}，而不是简单堆叠摘要。
 \end{frame}
 
-\begin{frame}{让文献进入可查询的研究工作区}
-% SOURCE: raw/01-lecture-plan.md Slide 15
+\begin{frame}{找到最接近文献，逐项判断新颖性}
+% SOURCE: raw/01-lecture-plan.md Slide 16; revised; Zeropaper novelty-checker
 % TIME: 2 min
-  \begin{enumerate}
-    \item 检索文献
-    \item 导入 Zotero
-    \item 读取摘要、笔记、PDF
-    \item 生成结构化综述
-    \item 回到原文核验引用和结论
-  \end{enumerate}
-\end{frame}
+  \small
+  判断新颖性，不是问"有没有相关文献"，而是问\hi{最接近文献}是否已经做了同一件事。
 
-\begin{frame}{综述的产物不是漂亮文字，而是问题矩阵}
-% SOURCE: raw/01-lecture-plan.md Slide 16
-% TIME: 2 min
-  \begin{itemize}
-    \item 不是一段漂亮文字
-    \item 而是回答：
-      \begin{itemize}
-        \item 这个领域在问什么问题？
-        \item 用了什么数据？
-        \item 识别策略是什么？
-        \item 争议在哪里？
-        \item \hi{我的切入点在哪里？}
-      \end{itemize}
-    \item 输出应包含可追溯的原文引用和核验记录
-  \end{itemize}
+  \vspace{0.6em}
+  {\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.30}
+  \begin{tabular}{p{0.13\textwidth}p{0.28\textwidth}p{0.28\textwidth}p{0.19\textwidth}}
+    \toprule
+    \textbf{审计维度} & \textbf{最接近文献} & \textbf{我的想法} & \textbf{判断} \\
+    \midrule
+    机制 & 是否已有相同机制？ & 机制是否不同？ & 相同 / 不同 \\[3pt]
+    结果 & 是否已有相同结论？ & 是否产生新结果？ & 已知 / 增量 / 新颖 \\[3pt]
+    设定 & 数据、场景、模型是否相同？ & 差异是否实质？ & 表面 / 实质 \\[3pt]
+    贡献 & 最近文献缺什么？ & 我补上了什么？ & \hi{NOVEL} / INCREMENTAL / KNOWN \\
+    \bottomrule
+  \end{tabular}
+  }
+
+  \vspace{0.6em}
+  \small 文献综述的质量底线：检索防\hi{遗漏}，原文核验防\hi{捏造}和\hi{误读}，审计表防\hi{夸大}贡献
+
+  \vspace{0.4em}
+  \begin{flushright}
+      \href{run:../raw/openalex/index.html}{\beamergotobutton{OpenAlex 文献检索演示}}
+  \end{flushright}
 \end{frame}
 
 % =====================================================================
@@ -313,49 +416,79 @@
 % =====================================================================
 \section{应用二：实证分析}
 
-\begin{frame}{从一个模糊问题，到一张可复现图表}
-% SOURCE: raw/01-lecture-plan.md Slide 17
-% TIME: 2.5 min
-  \begin{itemize}
-    \item 从一个模糊描述性问题开始
-    \item agent 找数据、写脚本、清洗、画图
-    \item 关键不是 AI 画图，而是所有过程都\hi{留下脚本}
-    \item 判断仍然属于人：比较什么、强调什么、图讲什么故事
-  \end{itemize}
+\begin{frame}{数据与实证：下达任务，自动输出结果}
+% SOURCE: raw/01-lecture-plan.md Slide 17--19; Stata MCP case
+% TIME: 3 min
+  \centering 实证分析不是一次跑通，而是在 \hi{多轮自动调试} 中迭代完成。
+
+  \vspace{0.1em}
+  \begin{center}
+  \begin{tikzpicture}[
+    font=\footnotesize,
+    x=1cm, y=1cm,
+    box/.style={draw=emoryblue, rounded corners=3pt, very thick, align=center,
+      fill=emoryblue!6, minimum height=0.52cm, text width=3.8cm},
+    source/.style={draw=emorygold, rounded corners=3pt, very thick, align=center,
+      fill=emorygold!10, minimum height=0.52cm, text width=3.8cm},
+    tech/.style={draw=highlightyellow!85!black, rounded corners=3pt, very thick, align=center,
+      fill=highlightyellow!10, minimum height=0.52cm, text width=3.8cm},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=emoryblue},
+    backarrow/.style={-{Stealth[length=2.0mm]}, thick, dashed, draw=emorygold}
+  ]
+    \node[box]    (task)   at (0, 2.5) {数据与实证任务};
+    \node[source] (data)   at (0, 1.65) {查找数据 (OpenEcon / FRED / CNKI)};
+    \node[box]    (clean)  at (0, 0.8) {数据清洗与整理 (parquet / DuckDB)};
+    \node[tech]   (model)  at (0,-0.05) {模型估计 (Stata MCP / Python)};
+    \node[box]    (robust) at (0,-0.9) {稳健性检验};
+    \node[tech]   (output) at (0,-1.75) {输出图表与 LaTeX 表格};
+    \node[source] (script) at (0,-2.6) {可复现脚本留痕};
+
+    \draw[arrow] (task)   -- (data);
+    \draw[arrow] (data)   -- (clean);
+    \draw[arrow] (clean)  -- (model);
+    \draw[arrow] (model)  -- (robust);
+    \draw[arrow] (robust) -- (output);
+    \draw[arrow] (output) -- (script);
+
+    \draw[backarrow] (model.east) -- ++(3.0, 0) |-
+      node[pos=0.28, right, font=\footnotesize, align=center]{多轮自动调试\\读日志 $\rightarrow$ 修正 $\rightarrow$ 重跑}
+      (clean.east);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.1em}
+  人下达任务，Agent 自动串联数据、代码、执行和调试，\hi{脚本全程留痕}。
 \end{frame}
 
-\begin{frame}{数据工程的固定成本正在坍塌}
-% SOURCE: raw/01-lecture-plan.md Slide 18; HMDA/DuckDB case
+\begin{frame}{每一步都需要人的判断}
+% SOURCE: raw/01-lecture-plan.md Slide 20; Stata MCP closed loop
 % TIME: 2 min
-  \begin{itemize}
-    \item HMDA 案例：大规模 CSV 不适合直接用 Stata 或 pandas 硬扛
-    \item AI 可以帮助建立 parquet、DuckDB、元数据表和查询管道
-    \item 数据工程的固定成本下降，研究生可以更快进入高质量数据流程
-    \item 仍需人决定\hi{变量定义、样本限制和研究问题}
-  \end{itemize}
-\end{frame}
+  \small
+  AI 跑通了从下达任务到输出图表的全流程，但\hi{最关键的判断仍然属于人}：
 
-\begin{frame}{Stata MCP 让 AI 看得见回归结果}
-% SOURCE: raw/01-lecture-plan.md Slide 19
-% TIME: 2.5 min
-  \begin{itemize}
-    \item Stata MCP 解决“AI 写代码但看不到运行结果”的断裂
-    \item 闭环：写 do-file $\rightarrow$ 运行 Stata $\rightarrow$ 读取日志 $\rightarrow$ 解释回归 $\rightarrow$ 修复错误
-    \item 完整流程：找数据 $\rightarrow$ 清洗 $\rightarrow$ 描述统计 $\rightarrow$ 回归 $\rightarrow$ 稳健性 $\rightarrow$ 图表/\LaTeX{} 表格 $\rightarrow$ 结果解释 $\rightarrow$ 脚本留痕
-    \item 对 Stata 用户尤其重要：不必立刻放弃已有工具
-  \end{itemize}
-\end{frame}
+  \vspace{0.5em}
+  {\scriptsize
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.30}
+  \begin{tabular}{p{0.13\textwidth}p{0.36\textwidth}p{0.38\textwidth}}
+    \toprule
+    \textbf{环节} & \textbf{AI 可以做什么} & \textbf{人必须判断什么} \\
+    \midrule
+    查找数据 & API搜索、下载、格式转换 & 数据来源是否合适、变量是否匹配概念 \\[3pt]
+    数据清洗 & 去重、缺失值处理、reshape & 样本限制是否有偏、剔除标准是否合理 \\[3pt]
+    模型估计 & 写do-file、运行、读取结果 & 识别假设是否可信、SE/FE是否匹配研究设计 \\[3pt]
+    输出图表 & 生成图形、LaTeX表格 & 强调什么、隐藏什么、图讲什么故事 \\
+    \bottomrule
+  \end{tabular}
+  }
 
-\begin{frame}{实证闭环里，人类负责最关键的判断}
-% SOURCE: raw/01-lecture-plan.md Slide 20
-% TIME: 2 min
-  \begin{itemize}
-    \item 变量定义是否合理
-    \item 样本限制是否有偏
-    \item 识别假设是否可信
-    \item 标准误和固定效应是否匹配研究设计
-    \item 图表是否支持论文叙事
-  \end{itemize}
+  \vspace{0.5em}
+  {\small 实证闭环的质量底线：\hi{脚本留痕}、\hi{结果可复现}、\hi{判断可追溯}}
+
+  \vspace{0.3em}
+  \begin{flushright}
+      \href{run:../raw/stata_mcp/comtrade-us-china-demo.html}{\beamergotobutton{Comtrade 中美贸易实证演示}}
+  \end{flushright}
 \end{frame}
 
 % =====================================================================
