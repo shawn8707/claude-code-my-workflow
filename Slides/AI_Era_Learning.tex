@@ -1,0 +1,449 @@
+% =============================================================================
+% AI_Era_Learning.tex — AI 时代的学习与研究方式重构
+%
+% Compile: cd Slides && xelatex AI_Era_Learning.tex (3 passes)
+% =============================================================================
+\documentclass[aspectratio=169, 11pt]{ctexbeamer}
+
+% ---- Theme ----
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% ---- Colors (Emory palette) ----
+\definecolor{emoryblue}{HTML}{012169}
+\definecolor{emorygold}{HTML}{B9975B}
+\definecolor{highlightyellow}{HTML}{F2A900}
+
+\setbeamercolor{structure}{fg=emoryblue}
+\setbeamercolor{title}{fg=emoryblue}
+\setbeamercolor{subtitle}{fg=emorygold}
+\setbeamercolor{frametitle}{fg=emoryblue, bg=emoryblue!8}
+\setbeamercolor{block title}{fg=white, bg=emoryblue}
+\setbeamercolor{block body}{bg=emoryblue!5}
+\setbeamercolor{block title alerted}{fg=white, bg=emorygold}
+\setbeamercolor{block body alerted}{bg=emorygold!8}
+\setbeamercolor{item}{fg=emoryblue}
+\setbeamercolor{subitem}{fg=emorygold}
+\setbeamercolor{section in toc}{fg=emoryblue}
+
+% ---- Fonts ----
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setbeamerfont{title}{size=\Large, series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+
+% ---- Custom commands ----
+\newcommand{\keybox}[1]{%
+  \begin{beamercolorbox}[wd=\textwidth, sep=8pt, rounded=true, shadow=true]{block body alerted}%
+    #1%
+  \end{beamercolorbox}%
+}
+\newcommand{\hi}[1]{\textbf{\textcolor{emoryblue}{#1}}}
+\newcommand{\higold}[1]{\textbf{\textcolor{emorygold}{#1}}}
+\newcommand{\hiyellow}[1]{\textbf{\textcolor{highlightyellow}{#1}}}
+
+% ---- Metadata ----
+\title{AI 时代的学习与研究方式重构}
+\author{戴小勇}
+\institute{西安交通大学经济与金融学院}
+\date{\today}
+
+% ---- Remove navigation symbols ----
+\setbeamertemplate{navigation symbols}{}
+
+\begin{document}
+
+% ===== Title =====
+{
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\begin{frame}[c]
+  \centering
+  \vskip1em
+  \colorbox{emoryblue}{\parbox{0.92\textwidth}{\centering
+    \vskip0.8em
+    {\fontsize{24}{30}\selectfont\bfseries\textcolor{white}{AI 时代的学习与研究方式重构}\par}
+    \vskip0.8em
+  }}
+  \vskip2.2em
+  {\Large\bfseries\textcolor{emoryblue}{戴小勇}\;\textcolor{black!40}{\normalsize 教授}\par}
+  \vskip0.6em
+  {\normalsize\textcolor{black!60}{西安交通大学经济与金融学院}\par}
+  \vskip0.5em
+  {\small\textcolor{black!40}{\insertdate}\par}
+\end{frame}
+}
+
+% =====================================================================
+% 一、开场：直面冲击与焦虑
+% =====================================================================
+\section{开场：直面冲击与焦虑}
+
+\begin{frame}{AI 开始闯入人类最自豪的能力区}
+% SOURCE: raw/01-lecture-plan.md Slide 1
+% TIME: 3 min
+  \begin{itemize}
+    \item 数学：AI进入复杂证明、竞赛级推理和 Erdős 单位距离问题等开放猜想研究
+    \item 编程：代码生成、调试、测试被快速自动化，软件工程岗位承压
+    \item 白领工作：客服、翻译、文案、法律初稿、咨询报告等任务被全面压缩
+    \item 科研：读论文、写代码、跑实验、生成图表、起草论文等流程正在被重组
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{经济学也有了\textcolor{emorygold}{“}论文工厂\textcolor{emorygold}{”}}
+% SOURCE: raw/01-lecture-plan.md Slide 2; APEP / Yanagizawa-Drott
+% TIME: 3 min
+  \begin{itemize}
+    \item APEP：Autonomous Policy Evaluation Papers，“自主政策评估论文”项目
+    \item AI agent 尝试把选题、找数据、识别策略、回归分析和论文写作串成自动化流程
+    \item 项目一个月生成 230 多篇实证工作论文
+    \item 当论文可以批量生成，\hi{什么能力仍然稀缺？经济学家的比较优势是什么？}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{AI 时代，还要学习什么？}
+% SOURCE: raw/01-lecture-plan.md Slide 3
+% TIME: 2 min
+  \begin{itemize}
+    \item 如果 AI 能快速解释概念，我们还要怎样学习基础知识？
+    \item 如果 AI 能建模型、写代码，我们还要怎样训练专业能力？
+    \item 如果 AI 能读文献、整理资料、起草文本，我们还要怎样组织研究工作？
+  \end{itemize}
+
+  \vspace{0.8em}
+  \textcolor{emoryblue}{今天讨论两件事：AI 时代如何学习，如何开展研究工作。}
+\end{frame}
+
+\begin{frame}{今天不教工具，讲学习和工作方式}
+% SOURCE: raw/01-lecture-plan.md Slide 4
+% TIME: 1 min
+  \begin{itemize}
+    \item 今天不是工具安装课 （太简单）
+    \item 今天不是提示词大全 （没必要）
+    \item 今天不是 AI 取代人类的预测 （没答案）
+    \item 工具会变，但学习方式和工作方式会留下
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 二、学习方式：从啃手册到即时反馈
+% =====================================================================
+\section{学习方式：从啃手册到即时反馈}
+
+\begin{frame}{从古法学习，到 AI 即时反馈}
+% SOURCE: raw/01-lecture-plan.md Slide 5
+% TIME: 2.5 min
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \textbf{\textcolor{emorygold}{AI 之前：反馈很慢}}
+      \begin{itemize}
+        \item 资料分散，路径不清
+        \item 错误难定位，容易卡住
+        \item 学习常常靠耐心硬扛
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \textbf{\textcolor{emoryblue}{AI 之后：反馈变短}}
+      \begin{itemize}
+        \item 随时解释概念和报错
+        \item 快速生成例子和练习
+        \item 反复追问、修正、再尝试
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8em}
+  \textcolor{emoryblue}{学习的关键变化：从一次性听懂，转向高频试错和即时反馈。}
+\end{frame}
+
+\begin{frame}{知识没有消失，而是变成判断力的原料}
+% SOURCE: raw/01-lecture-plan.md Slide 6
+% TIME: 2 min
+  \begin{itemize}
+    \item 记忆型知识贬值
+    \item 理论、数学、计量、编程\hi{仍然重要}
+    \item 它们的作用从“我能手工做”转向“我能\hi{判断 AI 做得对不对}”
+    \item 判断力来自理论直觉与现实感知的结合
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{LLM 降低了调动知识的成本，不降低验证的责任}
+% SOURCE: raw/01-lecture-plan.md Slide 7
+% TIME: 2.5 min
+  \begin{itemize}
+    \item LLM 在海量文本、代码、论文和网页中学习语言模式、概念关联、写作结构和常见推理路径
+    \item 所以它能快速生成解释、代码、摘要、论证框架和候选答案
+    \item 但它\hi{不是数据库，也不是事实裁判}
+    \item 它生成的是“看起来合理的下一步”，不保证引用、数字、因果解释和代码结果正确
+    \item 正确用法不是问它“答案是什么”，而是让它帮你生成\hi{可检查的路径}
+  \end{itemize}
+  \vspace{0.5em}
+  \keybox{LLM 降低了调动知识的成本，但没有降低验证知识的必要性。}
+\end{frame}
+
+\begin{frame}{别把关键记忆留在聊天框里}
+% SOURCE: raw/01-lecture-plan.md Slide 8; Paul Goldsmith-Pinkham
+% TIME: 2 min
+  \begin{itemize}
+    \item AI 工具缩短“研究想法到初步结果”的距离
+    \item 即使不用 AI，也要理解 AI 能做什么、不能做什么
+    \item 长会话和复杂上下文会让模型丢失重点
+    \item 把计划、进度、数据说明\hi{写入文件}，避免只存在聊天记录里
+    \item O-ring 视角：AI 加速了很多环节，但研究质量仍由\hi{最薄弱环节}决定
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 三、工作方式：从聊天到研究现场
+% =====================================================================
+\section{工作方式：从聊天到研究现场}
+
+\begin{frame}{从 ChatGPT 到 Agent，变化在“能执行”}
+% SOURCE: raw/01-lecture-plan.md Slide 9
+% TIME: 2.5 min
+  \begin{itemize}
+    \item 浏览器聊天：你问一句，它答一句，结果需要复制粘贴
+    \item IDE 或终端 agent：能读文件、改文件、运行代码、看报错、继续修复
+    \item 接入外部工具后：能连接 Zotero、Stata、数据库、网页、PDF
+    \item 同一个模型，加上工具、文件和反馈循环，就变成研究工作流的一部分
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{研究者从“亲手操作”转向“设计与验收”}
+% SOURCE: raw/01-lecture-plan.md Slide 10
+% TIME: 2 min
+  \begin{itemize}
+    \item AI 不只是回答问题
+    \item 它能读文件、写脚本、运行代码、看报错、修复、生成图表
+    \item 工作方式从“问答”变成“\hi{协作执行}”
+    \item 研究者从“操作软件的人”转向“\hi{设计任务、验证结果的人}”
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{好的 AI 工作流不是更快，而是可审计}
+% SOURCE: raw/01-lecture-plan.md Slide 11; Pedro Sant'Anna workflow
+% TIME: 2.5 min
+  \begin{itemize}
+    \item 计划优先：先规划，再执行
+    \item 单一真相源：表格、图、正文来自同一套代码输出
+    \item 质量门控：执行后还要审查、修复、复现
+    \item 对抗式审查：critic 与 fixer 分工
+    \item 启发：好的 AI 使用不是快，而是\hi{可控、可审计、可复现}
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 四、工具箱：研究流程接口
+% =====================================================================
+\section{工具箱：研究流程接口}
+
+\begin{frame}{工具箱要按研究流程组织}
+% SOURCE: raw/01-lecture-plan.md Slide 12
+% TIME: 2 min
+  \begin{enumerate}
+    \item 文献与知识管理
+    \item 数据获取与清洗
+    \item 计量分析与代码执行
+    \item 写作、排版与展示
+    \item 复现、审计与同行评议
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{工具真正有用，是因为形成闭环}
+% SOURCE: raw/01-lecture-plan.md Slide 13; awesome-ai-for-economists
+% TIME: 2 min
+  \begin{itemize}
+    \item 数据接口：FRED、World Bank、IMF、OpenEcon 等
+    \item 编程与执行：Claude Code、OpenCode、Codex、Stata MCP
+    \item 因果推断与计量：DoubleML、pyfixest、DoWhy 等
+    \item 文献工具：Zotero、Elicit、OpenAlex、Connected Papers
+    \item 写作与 \LaTeX{}：经济学写作 skill、Overleaf 同步、审稿工具
+    \item 底层逻辑：不是装更多工具，而是形成“\hi{输入、执行、反馈、验证、记录}”的闭环
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 五、应用一：文献综述
+% =====================================================================
+\section{应用一：文献综述}
+
+\begin{frame}{文献综述不再只是“多读几篇”}
+% SOURCE: raw/01-lecture-plan.md Slide 14
+% TIME: 2 min
+  \begin{itemize}
+    \item 从搜几篇文章读摘要，转向构建\hi{文献地图}
+    \item 生成主题矩阵、方法矩阵、数据矩阵、争议矩阵
+    \item AI 可以帮你读得更快，但\hi{不能替你判断哪篇文献真正重要}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{让文献进入可查询的研究工作区}
+% SOURCE: raw/01-lecture-plan.md Slide 15
+% TIME: 2 min
+  \begin{enumerate}
+    \item 检索文献
+    \item 导入 Zotero
+    \item 读取摘要、笔记、PDF
+    \item 生成结构化综述
+    \item 回到原文核验引用和结论
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{综述的产物不是漂亮文字，而是问题矩阵}
+% SOURCE: raw/01-lecture-plan.md Slide 16
+% TIME: 2 min
+  \begin{itemize}
+    \item 不是一段漂亮文字
+    \item 而是回答：
+      \begin{itemize}
+        \item 这个领域在问什么问题？
+        \item 用了什么数据？
+        \item 识别策略是什么？
+        \item 争议在哪里？
+        \item \hi{我的切入点在哪里？}
+      \end{itemize}
+    \item 输出应包含可追溯的原文引用和核验记录
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 六、应用二：实证分析
+% =====================================================================
+\section{应用二：实证分析}
+
+\begin{frame}{从一个模糊问题，到一张可复现图表}
+% SOURCE: raw/01-lecture-plan.md Slide 17
+% TIME: 2.5 min
+  \begin{itemize}
+    \item 从一个模糊描述性问题开始
+    \item agent 找数据、写脚本、清洗、画图
+    \item 关键不是 AI 画图，而是所有过程都\hi{留下脚本}
+    \item 判断仍然属于人：比较什么、强调什么、图讲什么故事
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{数据工程的固定成本正在坍塌}
+% SOURCE: raw/01-lecture-plan.md Slide 18; HMDA/DuckDB case
+% TIME: 2 min
+  \begin{itemize}
+    \item HMDA 案例：大规模 CSV 不适合直接用 Stata 或 pandas 硬扛
+    \item AI 可以帮助建立 parquet、DuckDB、元数据表和查询管道
+    \item 数据工程的固定成本下降，研究生可以更快进入高质量数据流程
+    \item 仍需人决定\hi{变量定义、样本限制和研究问题}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stata MCP 让 AI 看得见回归结果}
+% SOURCE: raw/01-lecture-plan.md Slide 19
+% TIME: 2.5 min
+  \begin{itemize}
+    \item Stata MCP 解决“AI 写代码但看不到运行结果”的断裂
+    \item 闭环：写 do-file $\rightarrow$ 运行 Stata $\rightarrow$ 读取日志 $\rightarrow$ 解释回归 $\rightarrow$ 修复错误
+    \item 完整流程：找数据 $\rightarrow$ 清洗 $\rightarrow$ 描述统计 $\rightarrow$ 回归 $\rightarrow$ 稳健性 $\rightarrow$ 图表/\LaTeX{} 表格 $\rightarrow$ 结果解释 $\rightarrow$ 脚本留痕
+    \item 对 Stata 用户尤其重要：不必立刻放弃已有工具
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{实证闭环里，人类负责最关键的判断}
+% SOURCE: raw/01-lecture-plan.md Slide 20
+% TIME: 2 min
+  \begin{itemize}
+    \item 变量定义是否合理
+    \item 样本限制是否有偏
+    \item 识别假设是否可信
+    \item 标准误和固定效应是否匹配研究设计
+    \item 图表是否支持论文叙事
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 七、应用三：论文复现
+% =====================================================================
+\section{应用三：论文复现}
+
+\begin{frame}{生产越快，验证越成为瓶颈}
+% SOURCE: raw/01-lecture-plan.md Slide 21; O-ring deepens
+% TIME: 2 min
+  \begin{itemize}
+    \item O-ring 生产函数：整体质量由\hi{最薄弱环节}决定
+    \item 论文生产速度提高后，验证速度成为瓶颈
+    \item AI 加速了代码、表格、写作和论文生成，但验证、识别判断、制度理解没有同等加速
+    \item 复现与审计不是附加环节，而是 AI 时代研究质量的\hi{核心环节}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{复现从苦差事变成研究训练}
+% SOURCE: raw/01-lecture-plan.md Slide 22; Scaling Reproducibility
+% TIME: 2 min
+  \begin{itemize}
+    \item AI 辅助大规模复现和再分析
+    \item 自动获取复现材料、重建环境、运行代码、匹配论文结果
+    \item 启发：AI 不仅能\hi{生产}论文，也能\hi{检查}论文
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{AI 可以审计代码，但不能审计你的判断}
+% SOURCE: raw/01-lecture-plan.md Slide 23
+% TIME: 2.5 min
+  复现工作流：
+
+  \medskip
+  找到 replication package $\rightarrow$ 识别主脚本和依赖 $\rightarrow$ 重建环境 $\rightarrow$ 跑出表格与图 $\rightarrow$ 对照论文数字 $\rightarrow$ 记录不一致 $\rightarrow$ 生成复现报告
+
+  \medskip
+  \begin{itemize}
+    \item AI 可以帮助检查代码路径、变量定义、表格生成逻辑
+    \item 但\hi{不能替代}对识别策略、制度背景和机制解释的判断
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 八、论文工厂与学术伦理
+% =====================================================================
+\section{伦理：论文工厂与学术伦理}
+
+\begin{frame}{论文工厂暴露的是制度问题}
+% SOURCE: raw/01-lecture-plan.md Slide 24; APEP recycling
+% TIME: 2 min
+  \begin{itemize}
+    \item APEP 和论文工厂不是简单说明 AI 会写论文
+    \item 它们提出的问题是：当论文生产成本下降，学术共同体如何\hi{筛选质量}？
+    \item 论文工厂把 O-ring 问题暴露出来：生产端已经自动化，验证端如果不升级，整体学术质量会由验证瓶颈决定
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{伦理不是附录，而是 AI 研究的基础设施}
+% SOURCE: raw/01-lecture-plan.md Slide 25; ZeroPaper + ethics
+% TIME: 2 min
+  \begin{itemize}
+    \item AI 使用披露、数据隐私、敏感数据边界
+    \item 不把 AI 生成内容伪装成未使用 AI
+    \item 不用 AI 批量制造低质量论文
+    \item 人类作者必须对\hi{研究设计、数据、代码和结论}负责
+    \item ZeroPaper 等自主研究系统的设计思想：多 agent、阶段控制、对抗式检查、机械终止
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 九、总结：AI 时代如何学习
+% =====================================================================
+\section{总结：AI 时代如何学习}
+
+\begin{frame}{未来最重要的训练，是验证答案}
+% SOURCE: raw/01-lecture-plan.md Slide 26
+% TIME: 2 min
+  \begin{itemize}
+    \item 学理论，是为了知道什么问题重要
+    \item 学计量，是为了知道识别是否可信
+    \item 学编程，是为了知道 AI 生成的代码能不能信
+    \item 学写作，是为了把证据变成论证
+    \item 学工具，是为了设计工作流，而不是成为工具操作员
+  \end{itemize}
+  \vspace{0.5em}
+  \keybox{AI 让执行变便宜，也让验证成为 O-ring 式瓶颈。\\[4pt]
+  未来最重要的经济学训练，是\textbf{提出问题、验证答案、承担责任}。}
+\end{frame}
+
+\end{document}
