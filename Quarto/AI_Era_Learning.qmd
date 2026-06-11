@@ -1,8 +1,8 @@
 ---
 title: "AI 时代的学习与研究方式重构"
 subtitle: "从论文工厂到可复现研究，从工具使用到判断力训练"
-author: ""
-institute: "[YOUR INSTITUTION]"
+author: "戴小勇教授"
+institute: "西安交通大学经济与金融学院"
 date: today
 format:
   revealjs:

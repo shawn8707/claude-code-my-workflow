@@ -28,6 +28,7 @@
 
 % ---- Packages ----
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric}
 
@@ -286,7 +287,7 @@
   \end{enumerate}
 
   \vspace{0.6em}
-  把工作经验和专业判断写成\hi{规则}（skills），让 agent 每次都按你的标准执行，而不是每次从零猜你要什么。
+  把工作经验和专业判断写成可重复使用的\hi{规则}（skills/agents），让AI每次都按你的标准执行，而不是每次从零猜你要什么。
 \end{frame}
 
 % =====================================================================
@@ -419,45 +420,45 @@
 \begin{frame}{数据与实证：下达任务，自动输出结果}
 % SOURCE: raw/01-lecture-plan.md Slide 17--19; Stata MCP case
 % TIME: 3 min
-  \centering 实证分析不是一次跑通，而是在 \hi{多轮自动调试} 中迭代完成。
+  \centering 实证分析不是一次跑通，而是在 \hi{多轮自动调试} 中迭代完成：AI 读日志、修正代码、重跑，直到输出最终结果。
 
-  \vspace{0.1em}
+  \vspace{0.3em}
   \begin{center}
   \begin{tikzpicture}[
-    font=\footnotesize,
+    font=\scriptsize,
     x=1cm, y=1cm,
     box/.style={draw=emoryblue, rounded corners=3pt, very thick, align=center,
-      fill=emoryblue!6, minimum height=0.52cm, text width=3.8cm},
+      fill=emoryblue!6, minimum height=0.82cm, text width=2.20cm},
     source/.style={draw=emorygold, rounded corners=3pt, very thick, align=center,
-      fill=emorygold!10, minimum height=0.52cm, text width=3.8cm},
+      fill=emorygold!10, minimum height=0.82cm, text width=2.40cm},
     tech/.style={draw=highlightyellow!85!black, rounded corners=3pt, very thick, align=center,
-      fill=highlightyellow!10, minimum height=0.52cm, text width=3.8cm},
+      fill=highlightyellow!10, minimum height=0.82cm, text width=2.20cm},
     arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=emoryblue},
     backarrow/.style={-{Stealth[length=2.0mm]}, thick, dashed, draw=emorygold}
   ]
-    \node[box]    (task)   at (0, 2.5) {数据与实证任务};
-    \node[source] (data)   at (0, 1.65) {查找数据 (OpenEcon / FRED / CNKI)};
-    \node[box]    (clean)  at (0, 0.8) {数据清洗与整理 (parquet / DuckDB)};
-    \node[tech]   (model)  at (0,-0.05) {模型估计 (Stata MCP / Python)};
-    \node[box]    (robust) at (0,-0.9) {稳健性检验};
-    \node[tech]   (output) at (0,-1.75) {输出图表与 LaTeX 表格};
-    \node[source] (script) at (0,-2.6) {可复现脚本留痕};
+    \node[box]    (task)   at (-3.2, 3.0) {数据与实证任务};
+    \node[source] (fetch)  at (-3.2, 1.6) {查找数据\\（本地/网络数据）};
+    \node[box]    (clean)  at ( 0.0, 1.6) {数据清洗\\（调用工具）};
+    \node[tech]   (model)  at ( 3.2, 1.6) {模型估计\\（Stata / Python）};
+    \node[box]    (robust) at ( 3.2,-0.4) {稳健性检验};
+    \node[tech]   (output) at ( 0.0,-0.4) {输出图表\\与 LaTeX 表格};
+    \node[source] (result) at (-3.2,-0.4) {结果分析与解读};
 
-    \draw[arrow] (task)   -- (data);
-    \draw[arrow] (data)   -- (clean);
+    \draw[arrow] (task.south) -- (fetch.north);
+    \draw[arrow] (fetch)  -- (clean);
     \draw[arrow] (clean)  -- (model);
-    \draw[arrow] (model)  -- (robust);
+    \draw[arrow] (model.south) -- (robust.north);
     \draw[arrow] (robust) -- (output);
-    \draw[arrow] (output) -- (script);
+    \draw[arrow] (output) -- (result);
 
-    \draw[backarrow] (model.east) -- ++(3.0, 0) |-
-      node[pos=0.28, right, font=\footnotesize, align=center]{多轮自动调试\\读日志 $\rightarrow$ 修正 $\rightarrow$ 重跑}
-      (clean.east);
+    \draw[backarrow] (model.north) -- ++(0, 0.8)
+      -- node[pos=0.5, above, font=\footnotesize, align=center]{多轮自动调试\\读日志 $\rightarrow$ 修正 $\rightarrow$ 重跑}
+      ++(-3.2, 0) -- (clean.north);
   \end{tikzpicture}
   \end{center}
 
-  \vspace{0.1em}
-  人下达任务，Agent 自动串联数据、代码、执行和调试，\hi{脚本全程留痕}。
+  \vspace{0.4em}
+  人下达任务，Agent 自动串联全流程；每步\hi{脚本留痕}，结果\hi{可复现、可审计}。
 \end{frame}
 
 \begin{frame}{每一步都需要人的判断}
@@ -474,20 +475,20 @@
     \toprule
     \textbf{环节} & \textbf{AI 可以做什么} & \textbf{人必须判断什么} \\
     \midrule
-    查找数据 & API搜索、下载、格式转换 & 数据来源是否合适、变量是否匹配概念 \\[3pt]
-    数据清洗 & 去重、缺失值处理、reshape & 样本限制是否有偏、剔除标准是否合理 \\[3pt]
-    模型估计 & 写do-file、运行、读取结果 & 识别假设是否可信、SE/FE是否匹配研究设计 \\[3pt]
-    输出图表 & 生成图形、LaTeX表格 & 强调什么、隐藏什么、图讲什么故事 \\
+    查找数据 & API搜索、下载、格式转换 & 数据来源是否合适、变量构造是否正确 \\[3pt]
+    数据清洗 & 去重、缺失值处理 & 样本限制是否有偏、剔除标准是否合理 \\[3pt]
+    模型估计 & 写代码、运行、读取结果 & 识别假设是否可信、识别方法是否合理 \\[3pt]
+    输出图表 & 生成图形、LaTeX表格 & 强调什么、讲什么故事 \\
     \bottomrule
   \end{tabular}
   }
 
-  \vspace{0.5em}
+  \vspace{1cm}
   {\small 实证闭环的质量底线：\hi{脚本留痕}、\hi{结果可复现}、\hi{判断可追溯}}
 
   \vspace{0.3em}
   \begin{flushright}
-      \href{run:../raw/stata_mcp/comtrade-us-china-demo.html}{\beamergotobutton{Comtrade 中美贸易实证演示}}
+      \href{run:../raw/stata_mcp/comtrade-us-china-demo.html}{\beamergotobutton{Comtrade 中美贸易数据分析}}
   \end{flushright}
 \end{frame}
 
@@ -496,87 +497,162 @@
 % =====================================================================
 \section{应用三：论文复现}
 
-\begin{frame}{生产越快，验证越成为瓶颈}
-% SOURCE: raw/01-lecture-plan.md Slide 21; O-ring deepens
-% TIME: 2 min
-  \begin{itemize}
-    \item O-ring 生产函数：整体质量由\hi{最薄弱环节}决定
-    \item 论文生产速度提高后，验证速度成为瓶颈
-    \item AI 加速了代码、表格、写作和论文生成，但验证、识别判断、制度理解没有同等加速
-    \item 复现与审计不是附加环节，而是 AI 时代研究质量的\hi{核心环节}
-  \end{itemize}
+\begin{frame}{论文复现：AEA 标准化工作流}
+% SOURCE: raw/01-lecture-plan.md Slide 21-23; SSDE README template
+% TIME: 3 min
+  \begin{center}
+  \begin{tikzpicture}[
+    font=\scriptsize,
+    x=1cm, y=1cm,
+    box/.style={draw=emoryblue, rounded corners=3pt, very thick, align=center,
+      fill=emoryblue!6, minimum height=0.72cm, text width=1.85cm},
+    source/.style={draw=emorygold, rounded corners=3pt, very thick, align=center,
+      fill=emorygold!10, minimum height=0.72cm, text width=1.85cm},
+    tech/.style={draw=highlightyellow!85!black, rounded corners=3pt, very thick, align=center,
+      fill=highlightyellow!10, minimum height=0.72cm, text width=1.85cm},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=emoryblue}
+  ]
+    \node[box]    (a) at (0,0)    {下载复现包};
+    \node[box]    (b) at (2.4,0)  {识别主脚本\\和依赖};
+    \node[source] (c) at (4.8,0)  {重建环境\\(Stata/Python)};
+    \node[tech]   (d) at (7.2,0)  {运行代码\\生成表图};
+    \node[box]    (e) at (9.6,0)  {核对正文\\结果};
+    \node[source] (f) at (12.0,0) {生成\\复现报告};
+    \draw[arrow] (a) -- (b);
+    \draw[arrow] (b) -- (c);
+    \draw[arrow] (c) -- (d);
+    \draw[arrow] (d) -- (e);
+    \draw[arrow] (e) -- (f);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{-0.3em}
+  {\scriptsize AEA 系列期刊要求公布数据和代码；
+  AI 连接 Stata / Python，一键运行全部结果，核对正文一致性。}
+
+  \vspace{0.2em}
+  \begin{columns}[c]
+  \begin{column}{0.35\textwidth}
+    \begin{beamercolorbox}[wd=\textwidth, sep=5pt, rounded=true, shadow=true]{block body}
+      {\tiny\bfseries\color{emoryblue} SSDE README 模板核心板块}
+
+      \vspace{1pt}
+      {\tiny
+      \begin{tabular}{@{}l@{\enspace}l@{}}
+        \texttt{1.} & Overview — 复现包总览\\[1pt]
+        \texttt{2.} & Data Availability — 数据来源与权限\\[1pt]
+        \texttt{3.} & Dataset List — 数据文件清单\\[1pt]
+        \texttt{4.} & Computational Requirements\\[1pt]
+        & \quad— 软件版本、依赖包、硬件\\[1pt]
+        \texttt{5.} & Programs/Code — 程序功能说明\\[1pt]
+        \texttt{6.} & Instructions — 复现操作步骤
+      \end{tabular}
+      }
+    \end{beamercolorbox}
+  \end{column}
+  \begin{column}{0.25\textwidth}
+    \begin{beamercolorbox}[wd=\textwidth, sep=5pt, rounded=true, shadow=true]{block body}
+      {\tiny\bfseries\color{emoryblue} AEA 标准目录结构}
+
+      \vspace{1pt}
+      {\tiny\ttfamily
+      \begin{tabular}{@{}l@{}}
+        replication-package/\\[1pt]
+        \enspace├── README.md\\[1pt]
+        \enspace├── data/\\[1pt]
+        \enspace│\enspace├── raw/\\[1pt]
+        \enspace│\enspace└── derived/\\[1pt]
+        \enspace├── code/\\[1pt]
+        \enspace│\enspace├── 01\_clean.do\\[1pt]
+        \enspace│\enspace├── 02\_analysis.do\\[1pt]
+        \enspace│\enspace└── 03\_figures.do\\[1pt]
+        \enspace└── output/\\[1pt]
+        \enspace\enspace├── tables/\\[1pt]
+        \enspace\enspace└── figures/
+      \end{tabular}
+      }
+    \end{beamercolorbox}
+  \end{column}
+  \end{columns}
 \end{frame}
 
-\begin{frame}{复现从苦差事变成研究训练}
-% SOURCE: raw/01-lecture-plan.md Slide 22; Scaling Reproducibility
-% TIME: 2 min
-  \begin{itemize}
-    \item AI 辅助大规模复现和再分析
-    \item 自动获取复现材料、重建环境、运行代码、匹配论文结果
-    \item 启发：AI 不仅能\hi{生产}论文，也能\hi{检查}论文
-  \end{itemize}
-\end{frame}
+\begin{frame}{复现案例：Death Ceiling 论文复现报告}
+% SOURCE: raw/Replication/replication-report.html; Fisman and Wang (2017)
+% TIME: 3 min
+  \vspace{0.3em}
+  {\small 案例论文：Fisman \& Wang (2017), \textit{The Distortionary Effects of Incentives in Government},
+  AEJ: Economic Policy.}
 
-\begin{frame}{AI 可以审计代码，但不能审计你的判断}
-% SOURCE: raw/01-lecture-plan.md Slide 23
-% TIME: 2.5 min
-  复现工作流：
-
-  \medskip
-  找到 replication package $\rightarrow$ 识别主脚本和依赖 $\rightarrow$ 重建环境 $\rightarrow$ 跑出表格与图 $\rightarrow$ 对照论文数字 $\rightarrow$ 记录不一致 $\rightarrow$ 生成复现报告
-
-  \medskip
-  \begin{itemize}
-    \item AI 可以帮助检查代码路径、变量定义、表格生成逻辑
-    \item 但\hi{不能替代}对识别策略、制度背景和机制解释的判断
-  \end{itemize}
-\end{frame}
-
-% =====================================================================
-% 八、论文工厂与学术伦理
-% =====================================================================
-\section{伦理：论文工厂与学术伦理}
-
-\begin{frame}{论文工厂暴露的是制度问题}
-% SOURCE: raw/01-lecture-plan.md Slide 24; APEP recycling
-% TIME: 2 min
-  \begin{itemize}
-    \item APEP 和论文工厂不是简单说明 AI 会写论文
-    \item 它们提出的问题是：当论文生产成本下降，学术共同体如何\hi{筛选质量}？
-    \item 论文工厂把 O-ring 问题暴露出来：生产端已经自动化，验证端如果不升级，整体学术质量会由验证瓶颈决定
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{伦理不是附录，而是 AI 研究的基础设施}
-% SOURCE: raw/01-lecture-plan.md Slide 25; ZeroPaper + ethics
-% TIME: 2 min
-  \begin{itemize}
-    \item AI 使用披露、数据隐私、敏感数据边界
-    \item 不把 AI 生成内容伪装成未使用 AI
-    \item 不用 AI 批量制造低质量论文
-    \item 人类作者必须对\hi{研究设计、数据、代码和结论}负责
-    \item ZeroPaper 等自主研究系统的设计思想：多 agent、阶段控制、对抗式检查、机械终止
-  \end{itemize}
-\end{frame}
-
-% =====================================================================
-% 九、总结：AI 时代如何学习
-% =====================================================================
-\section{总结：AI 时代如何学习}
-
-\begin{frame}{未来最重要的训练，是验证答案}
-% SOURCE: raw/01-lecture-plan.md Slide 26
-% TIME: 2 min
-  \begin{itemize}
-    \item 学理论，是为了知道什么问题重要
-    \item 学计量，是为了知道识别是否可信
-    \item 学编程，是为了知道 AI 生成的代码能不能信
-    \item 学写作，是为了把证据变成论证
-    \item 学工具，是为了设计工作流，而不是成为工具操作员
-  \end{itemize}
   \vspace{0.5em}
-  \keybox{AI 让执行变便宜，也让验证成为 O-ring 式瓶颈。\\[4pt]
-  未来最重要的经济学训练，是\textbf{提出问题、验证答案、承担责任}。}
+  \begin{itemize}\setlength{\itemsep}{4pt}
+    \item 下载 AEA 复现包 \texttt{APP2016-0008\_data/}，含作者主脚本与数据
+    \item 通过 Stata MCP 连接本地 Stata，运行作者 \texttt{.do} 文件
+    \item 逐项核对 Table 1--3、Figure 1--5 与正文数字是否一致
+  \end{itemize}
+
+  \vspace{0.5em}
+  \begin{center}
+  {\small\hi{复现结果：}}
+  \end{center}
+
+  \vspace{-0.5em}
+  \begin{center}
+  {\scriptsize
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{检查项} & \textbf{状态} & \textbf{说明} \\
+    \midrule
+    主文 Table 1--3 & \textcolor{green!60!black}{\textbf{通过}} & 核心系数与观测值完全匹配 \\
+    主文 Figure 1--5 & \textcolor{green!60!black}{\textbf{通过}} & 图形与论文一致 \\
+    Appendix Table A1 & \textcolor{red!70!black}{\textbf{失败}} & 缺失 \texttt{Tables - rf1.xlsx} \\
+    \bottomrule
+  \end{tabular}
+  }
+  \end{center}
+
+  \vspace{0.3em}
+  \begin{flushright}
+      \href{run:../raw/Replication/replication-report.html}{\beamergotobutton{查看完整复现报告（HTML）}}
+  \end{flushright}
+\end{frame}
+
+% =====================================================================
+% 八、O-ring、伦理与总结
+% =====================================================================
+\section{O-ring、伦理与总结}
+
+\begin{frame}{O-ring 与学术伦理}
+% SOURCE: Goldsmith-Pinkham (2026); Kremer (1993)
+% TIME: 3 min
+
+  每个环节把关：
+  \begin{itemize}
+    \item 披露 AI 使用：透明是学术诚信的底线
+    \item 人为负责：O-ring 一个环节出错就全部作废，每个环节都需要人的判断与担保
+    \item AI 是辅助，不是批量生成工具：绕过人的判断批量生产论文，就是制造不可靠的知识
+  \end{itemize}
+
+  \vspace{0.4em}
+  \textcolor{emoryblue}{\hi{学术伦理与诚信问题}：如果侧重数量的考核方式不变，AI论文工厂会规模复制，形成大量低质量、未经验证的论文泛滥，阻碍学术进步。}
+\end{frame}
+
+\begin{frame}{学习与工作方式重构}
+% SOURCE: raw/01-lecture-plan.md Slide 26
+% TIME: 3 min
+  不是学更多，而是学习\hi{目标}变了：
+  \begin{itemize}
+    \item 理论 $\rightarrow$ 知道什么问题值得研究
+    \item 计量 $\rightarrow$ 知道识别是否可信
+    \item 编程 $\rightarrow$ 知道 AI 给的代码能不能信
+    \item 写作 $\rightarrow$ 把证据变成有说服力的论证
+    \item 工具 $\rightarrow$ 设计工作流，而不是当操作员
+  \end{itemize}
+
+  \vspace{1em}
+  \keybox{执行可以外包，但提出问题、验证答案、做出判断不能。\\[4pt]
+  这就是 AI 时代学习与工作方式重构的核心。}
 \end{frame}
 
 \end{document}
